@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>Passmate.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Teko:wght@300..700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+    <nav>
+        <h3 id="app-name">Passmate.ai</h3>
+    <button onclick="toggleInvertMode()">
+        <i id="themeIcon" data-lucide="sun-moon"></i>
+    </button>
+    </nav>
+    <div class="content-area">
+        <!--Welcome Section-->
+        <div class="welcome-section">
+            <h1 id="wone">
+                What’s up, mate?
+            </h1>
+            <h2 id="wtwo">
+                Ask me anything about algorithms, databases, and more!
+            </h2>
+
+
+            <!--Example Questions-->
+            <div class="examples">
+                <!-- <ul>
+                    <li>-Explain Dijkstra’s Algorithm</li>
+                    <li>-Greedy approach in algorithms</li>
+                    <li>-Preemptive vs Non-preemptive</li>
+                    <li>-What is the role a DBA?</li>
+                    <li>-Explain Memory Segmentation in Microprocessors</li>
+                </ul> -->
+
+
+            </div>
+        </div>
+        <div class="exam-mode">
+            <label class="switch">
+                <input type="checkbox" id="modeToggle">
+                <span class="slider round"></span>
+            </label>
+            <span id="modeLabel">General Mode</span>
+        </div>
+
+
+        <!--Search Bar-->
+        <div class="search">
+            <input class="search-bar" type="text" id="queryInput" placeholder="Type your question here...">
+            <button class="ask-button" onclick="askAI(event)">
+                <i data-lucide="send-horizontal"></i>
+            </button>
+
+            <label for="fileInput" class="file-btn">
+                <i data-lucide="paperclip"></i>
+            </label>
+            <input type="file" id="fileInput" hidden>
+
+        </div>
+        <!--Answer window-->
+        <div class="answer">
+            <div class="answer-sub">
+                <h2>Your Question:</h2>
+                <p id="userQuery">[Your question will appear here]</p>
+
+                <h2>AI Answer:</h2>
+                <p id="aiAnswer">[AI-generated response will appear here]</p>
+            </div>
+
+
+            <button class="copy-btn" onclick="copyAnswer()">
+                <i data-lucide="copy"></i>
+            </button>
+            <button class="regenerate-btn" onclick="regenerateAnswer()">
+                <i data-lucide="rotate-ccw"></i>
+
+            </button>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+        <script>
+           
+
+
+            async function askAI(event, regenerate = false) {
+                if (event) event.preventDefault(); // Prevents page reload
+
+                let queryInput = document.getElementById("queryInput").value;
+                let fileInput = document.getElementById("fileInput").files[0];
+
+                if (!queryInput && !fileInput && !regenerate) {
+                    alert("Please enter a question or attach a file.");
+                    return;
+                }
+
+                if (regenerate) {
+                    queryInput = document.getElementById("userQuery").innerText;
+                }
+
+                const formData = new FormData();
+                let mode = getChatMode();
+                let structuredPrompt =  `You are an AI assistant helping students prepare for exams. Provide structured answers using the following format:
+
+1. **Title**: Clearly state the topic.
+2. **Definition** (if applicable, 1-2 lines): Provide a concise definition.
+3. **Explanation** (4-6 key points, ~100-150 words): Explain the concept in a structured and detailed manner.
+4. **Diagram** (if applicable): Provide a well-labeled diagram to improve understanding.
+5. **Advantages** (2-3 points): List key benefits.
+6. **Disadvantages** (2-3 points, if applicable): Mention any limitations.
+7. **Examples** (if applicable, 2-3 real-world applications): Support with practical relevance.
+8. **Conclusion** (2-3 lines): Summarize the key points.
+
+🔹 **Formatting Requirements**:
+- Use bullet points and subheadings for better readability.
+- Keep responses within **300 words**.
+- If a diagram is relevant, include a textual description of it.`;
+
+
+                let generalPrompt = `You are an AI assistant that gives clear, well-structured, and easy-to-understand academic answers. Your responses should be concise, well-explained, and use the right terms to help students learn effectively.`;
+
+                let finalPrompt = mode === "exam" ? structuredPrompt + "\n" + queryInput : generalPrompt + "\n" + queryInput;
+
+                formData.append("textPrompt", finalPrompt);
+                if (fileInput) formData.append("file", fileInput);
+
+                try {
+                    const response = await fetch("http://localhost:5000/upload", {
+                        method: "POST",
+                        body: formData,
+                    });
+
+                    const result = await response.json();
+                    console.log("AI Response:", result.geminiResponse);
+
+                    document.getElementById("userQuery").innerText = queryInput;
+                    document.getElementById("aiAnswer").innerHTML = marked.parse(result.geminiResponse || "No response received.");
+                } catch (error) {
+                    console.error("Error:", error);
+                    document.getElementById("aiAnswer").innerText = "Error processing request.";
+                }
+            }
+
+            function getChatMode() {
+                return sessionStorage.getItem("chatMode") || "general";
+            }
+
+            document.getElementById("modeToggle").addEventListener("change", function () {
+                let modeLabel = document.getElementById("modeLabel");
+                if (this.checked) {
+                    modeLabel.textContent = "Exam Mode";
+                    sessionStorage.setItem("chatMode", "exam");
+                } else {
+                    modeLabel.textContent = "General Mode";
+                    sessionStorage.setItem("chatMode", "general");
+                }
+            });
+
+            function copyAnswer() {
+                const answerText = document.getElementById("aiAnswer").innerText;
+                navigator.clipboard.writeText(answerText).then(() => {
+                    alert("Answer copied to clipboard!");
+                }).catch(err => console.error("Error copying text:", err));
+            }
+
+            function regenerateAnswer() {
+                askAI(null, true);
+            }
+
+            function toggleInvertMode() {
+    document.body.classList.toggle("invert-colors");
+
+    function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    // Get icon element
+    let themeIcon = document.getElementById("themeIcon");
+
+    // Toggle between sun and moon
+    if (document.body.classList.contains("dark-mode")) {
+        themeIcon.setAttribute("data-lucide", "sun"); // Switch to Sun icon
+    } else {
+        themeIcon.setAttribute("data-lucide", "moon"); // Switch to Moon icon
+    }
+
+    // Re-render icons (Lucide requires this)
+    lucide.createIcons();
+}
+
+// Initialize icons when page loads
+document.addEventListener("DOMContentLoaded", () => {
+    lucide.createIcons();
+});
+}
+
+
+        </script>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

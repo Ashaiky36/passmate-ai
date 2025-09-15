@@ -1,0 +1,247 @@
+
+
+.welcome-section {
+    font-family: 'Playfair Display', serif !important;
+    padding:20px;
+    line-height: -0.2;
+    
+    border-radius: 25px;
+    
+
+}
+
+#wone, #wtwo {
+    font-family: 'Playfair Display', serif !important;
+    font-weight: lighter;
+
+}
+
+#wone {
+    font-size: 72px;
+}
+
+#wtwo {
+    font-size:24px;
+    padding-left: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #efeee7;
+}
+
+body {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    background-color: #efeee7;
+    color:#2b2c30;
+    flex-direction: column;
+    
+}
+
+.content-area {
+    padding: 20px;
+    background: #efeee7;
+    
+    border-radius: 10px;
+    text-align: left;
+    margin:0;
+    padding: 20px;
+    width:100vw;
+    min-height:100vh;
+    padding: 70px;
+}
+
+header h1 {
+    color: #2c3e50;
+}
+
+.examples ul {
+    list-style: none;
+    padding: 10px;
+
+}
+
+.examples li {
+    background: #efeee7;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset:6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.examples li:hover {
+    transform: translateY(-5px); /* Moves element up */
+   
+}
+
+.search {
+    display: flex;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border-radius: 20px;
+    background-color:#2b2c30;
+    color:#efeee7;
+
+}
+
+.search-bar::placeholder {
+    color:#efeee7;
+}
+
+
+.ask-button, .file-btn {
+    background: #2b2c30;
+    color: #2b2c30;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    will-change: transform, box-shadow; /* Optimizes rendering */
+
+}
+
+.copy-btn, .regenerate-btn {
+    background: #2b2c30;
+    color: #2b2c30;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent;
+   
+
+}
+
+
+
+button {
+    padding: 10px;
+    border: none;
+    background: #2b2c30;
+    color: #2b2c30;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: transparent;
+}
+
+.ask-button:hover, .file-btn:hover {
+    transform: translateY(-5px); /* Moves button up */
+   
+}
+
+.answer {
+    margin-top: 20px;
+    text-align: left;
+    border-radius: 15px;
+    
+}
+
+.asnwer-sub {
+    background-color: #DBDAD2 !important;
+}
+
+
+
+.exam-mode {
+    padding: 20px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 25px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Default switch background */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #efeee7; /* Light background when OFF */
+    transition: .4s;
+    border-radius: 25px;
+    border: #2b2c30 solid 1px;
+}
+
+/* Default inner circle (OFF state - Dark) */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 3.5px;
+    background-color: #2b2c30; /* Dark color when OFF */
+    transition: .4s;
+    border-radius: 50%;
+}
+
+/* When switched ON */
+input:checked + .slider {
+    background-color: #2b2c30; /* Dark background when ON */
+}
+
+/* Inner circle turns light when switched ON */
+input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: #efeee7; /* Light color when ON */
+}
+
+.invert-colors {
+    filter: invert(1);
+}
+
+
+#app-name {
+    font-family:  'Playfair Display', serif !important;
+    padding:10px;
+    font-weight:lighter;
+    font-size:26px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* Pushes items to the edges */
+    align-items: center; /* Aligns items vertically */
+    width: 100%;
+    padding: 15px 20px;
+    background-color: transparent;
+    color: #2b2c30;
+    
+}
+
+/* Ensure button is styled properly */
+nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: #2b2c30;
+}
+
