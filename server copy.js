@@ -82,7 +82,7 @@ app.post("/ask", upload.single("file"), async (req, res) => {
     }
 
     try {
-        const model = genAI.getGenerativeModel({ model: "gemini-pro-vision" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
         const result = await model.generateContent({ contents: content });
 
         const responseText = result.response.candidates[0].content.parts[0].text || "⚠️ No response from AI.";
