@@ -23,7 +23,7 @@ app.post("/upload", upload.single("file"), async (req, res) => {
     const textPrompt = req.body.textPrompt || "Analyze this text."; // Default prompt if none provided
 
     try {
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
         let contents = [{ role: "user", parts: [{ text: textPrompt }] }]; // Default content with text prompt
 
         if (req.file) {

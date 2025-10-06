@@ -21,7 +21,7 @@ app.post("/ask-ai", async (req, res) => {
             return res.status(400).json({ error: "Query is required" });
         }
 
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
         const structuredPrompt = `
             You are a study assistant. Provide answers in the following structured format:
